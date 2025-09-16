@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Virtual Educativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Asistente Virtual Educativo</h2>
+    <input type="text" id="pregunta" placeholder="Escribe tu pregunta aquí">
+    <button onclick="enviar()">Enviar</button>
+    <p id="respuesta"></p>
+
+    <script>
+        async function enviar() {
+            const mensaje = document.getElementById("pregunta").value;
+            const res = await fetch("/preguntar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ mensaje })
+            });
+            const data = await res.json();
+            document.getElementById("respuesta").innerText = data.respuesta;
+        }
+    </script>
+</body>
+</html>
